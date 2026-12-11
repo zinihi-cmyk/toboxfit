@@ -7,15 +7,6 @@
 - 기록은 각 휴대폰 브라우저에만 저장됩니다 (서버 DB 미연결 시안).
 - 시안용 매니저/관리자 확인 코드: 1234
 
-## 측정기 눈금 자동 인식 켜기
+## 측정 방법
 
-측정기는 mm가 아니라 미국 어린이 사이즈(C 0~13.5, Y 1~5) 눈금입니다. 앱은 읽은 눈금을 한국 신발 사이즈(mm)로 바꿔 보여줍니다 (10C=160, 12C=180, 1Y=200, 3Y=220 등, Nike 키즈 사이즈표 기준).
-
-사진에서 눈금을 자동으로 읽으려면 작은 서버가 필요합니다. API 키를 앱 안에 넣으면 누구나 볼 수 있기 때문입니다.
-
-1. https://console.anthropic.com 에서 결제 수단 등록 후 API 키 발급
-2. Cloudflare 무료 계정 → Workers & Pages → Create Worker → `worker/worker.js` 내용 붙여넣기 → Deploy
-3. Worker Settings → Variables and Secrets → Secret `ANTHROPIC_API_KEY` 에 키 저장
-4. Worker 주소(예: `https://toboxfit-reader.xxx.workers.dev`)를 `index.html`의 `const API_URL = ""` 에 넣고 다시 배포
-
-서버가 없을 때는 지난 기록이나 또래 평균으로 값을 미리 채우고, 고객이 눈금을 탭해서 맞춘 뒤 저장합니다.
+측정기 눈금은 mm가 아니라 미국 어린이 사이즈(C 0~13.5, Y 1~5)예요. 사진을 찍은 뒤 측정기 숫자를 탭으로 고르면 앱이 한국 신발 사이즈(mm)로 바로 바꿔 줘요 (10C=160, 12C=180, 1Y=200, 3Y=220 등, Nike 키즈 사이즈표 기준). 서버나 API 없이 앱 안에서만 계산해요.
