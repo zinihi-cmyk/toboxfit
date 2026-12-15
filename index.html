@@ -609,6 +609,26 @@ function shrink(file){ return new Promise((res, rej) => { const img = new Image(
 function small(data){ return new Promise(res => { const img = new Image(); img.onload = () => { const n = 240, c = document.createElement("canvas"); c.width = c.height = n; const s = Math.max(n/img.width, n/img.height); c.getContext("2d").drawImage(img, (n-img.width*s)/2, (n-img.height*s)/2, img.width*s, img.height*s); res(c.toDataURL("image/jpeg", .7)); }; img.onerror = () => res(null); img.src = data; }); }
 function guess(){ const k = kid(), d = byDate(k.id)[0], r = d?.[M.side] || d?.L; const i = r ? recIdx(r) : Math.max(0, Math.min(18, Math.round(((recSize(stdAt(ageM(k.birth)).len) - 60)/10)*2)/2)); return {toe:i, arch:null, w:r?.w || "D", pre:!!r}; }
 
+// 휴대폰 뒤로가기: 앱을 닫지 않고 앱 안의 이전 화면으로 가요. 홈에서는 두 번 눌러야 닫혀요.
+function appBack(){
+  if ($("#scrim").classList.contains("on")) { close(); return true; }
+  if (sub) sub = null;
+  else if (tab === "measure" && M.step > 1 && M.step < 4) M.step--;
+  else if (tab !== "home") { tab = "home"; if (M.step >= 3) M = {step:1, side:"L", photo:null, toe:null, arch:null, w:null}; }
+  else return false;
+  render(); window.scrollTo(0,0); return true;
+}
+let exitArmed = false;
+if (window.top === window) {
+history.replaceState({tf:0}, "");
+history.pushState({tf:1}, "");
+addEventListener("popstate", () => {
+  if (appBack()) { exitArmed = false; history.pushState({tf:1}, ""); return; }
+  if (exitArmed) { history.back(); return; }
+  exitArmed = true; history.pushState({tf:1}, ""); toast("한 번 더 누르면 앱이 닫혀요");
+  setTimeout(() => exitArmed = false, 2000);
+});
+}
 document.addEventListener("click", async e => {
   const b = e.target.closest("button,[data-act]"); if (!b) { if (e.target === $("#scrim")) close(); return; }
   const D = b.dataset;
@@ -623,7 +643,7 @@ document.addEventListener("click", async e => {
   if (D.confirm) return confirmSheet(D.confirm);
   const a = D.act;
   if (a === "close") close();
-  else if (a === "back") { if (sub) sub = null; else if (tab === "measure" && M.step > 1 && M.step < 4) M.step--; else tab = "home"; render(); }
+  else if (a === "back") appBack();
   else if (a === "menu") sheet(`<h3>메뉴</h3><div class="card" style="margin-top:10px">${[["tab","measure","foot","발 사이즈 측정"],["tab","record","bars","성장 기록"],["tab","shoes","shoe","신발 추천 · 정품인증"],["sub","story","ruler","측정기 이야기"],["sub","tips","book","발 건강 정보"],["act","qr","qr","앱 설치 QR"]].map(([k,v,i,l]) => `<button class="link" data-${k}="${v}">${I(i)}<span>${l}</span>${I("chev",18)}</button>`).join("")}</div>`);
   else if (a === "bell") { const k = kid(), d = k && byDate(k.id)[0]; const m = d ? Math.round((new Date() - parse(d.date))/864e5/30) : 99; toast(!k ? "아이를 먼저 등록해 주세요" : m >= 3 ? `${k.name}의 마지막 측정이 ${m}개월 전이에요. 다시 재볼까요?` : "새 알림이 없어요"); }
   else if (a === "auth") { go("shoes"); setTimeout(() => $("#auth")?.scrollIntoView({behavior:"smooth"}), 50); }
