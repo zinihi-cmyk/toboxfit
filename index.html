@@ -38,6 +38,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:64px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:6;border-radius:18px 18px 0 0;box-shadow:0 -2px 12px #0000000a}
 .nav button{display:grid;place-items:center;align-content:center;gap:3px;font-size:11px;color:var(--sub)}
 .nav button.on{color:var(--acc);font-weight:700}
+.nav button{position:relative}
+.nav button.soon{opacity:.45}
+.soonb{position:absolute;top:4px;left:50%;transform:translateX(2px);font-style:normal;font-size:8.5px;font-weight:700;background:var(--sun);color:#5a3d00;padding:1px 4px;border-radius:6px;white-space:nowrap}
+.banner.soon{opacity:.7}
+.soonc{padding:14px 16px;margin-top:12px;background:var(--c-sun)}
+.soonc b{display:block;font-size:14px;margin:6px 0 2px}
+.soonb2{display:inline-block;font-size:11px;font-weight:700;background:var(--sun);color:#5a3d00;padding:2px 8px;border-radius:99px}
 .pad{padding:0 16px}
 .card{background:var(--card);border-radius:18px;box-shadow:var(--sh)}
 .muted{color:var(--sub);font-size:13px}
@@ -380,14 +387,14 @@ function thumb(r){ return `<div class="thumb">${r?.photo ? `<img src="${r.photo}
 
 function top(){
   if (sub || tab !== "home") {
-    const t = sub === "story" ? "측정기 이야기" : sub === "tips" ? "발 건강 정보" : ({measure:"발 사이즈 측정",shoes:"신발 추천",record:"성장 기록",my:"마이페이지"})[tab];
+    const t = sub === "story" ? "측정기 이야기" : sub === "tips" ? "발 건강 정보" : ({measure:"발 사이즈 측정",shoes:"정품인증",record:"성장 기록",my:"마이페이지"})[tab];
     return `<button class="ib" data-act="back" aria-label="뒤로">${I("back")}</button><div class="ttl">${M.step===4&&tab==="measure"&&!sub?"측정 결과":t}</div><button class="ib" data-act="bell" aria-label="알림">${I("bell")}</button>`;
   }
   return `<button class="ib" data-act="menu" aria-label="메뉴">${I("menu")}</button><div class="logo">TOBOX<br>FIT</div><button class="ib" data-act="bell" aria-label="알림">${I("bell")}<span class="dot"></span></button>`;
 }
 function nav(){
   const t = [["home","홈","home"],["measure","측정하기","foot"],["shoes","신발추천","shoe"],["record","기록","rec"],["my","마이페이지","user"]];
-  return t.map(([k,l,i]) => `<button data-tab="${k}" class="${tab===k&&!sub?"on":""}">${I(i)}${l}</button>`).join("");
+  return t.map(([k,l,i]) => `<button data-tab="${k}" class="${tab===k&&!sub?"on":""}${k==="shoes"?" soon":""}"${k==="shoes"?' aria-disabled="true"':""}>${k==="shoes"?'<em class="soonb">준비중</em>':""}${I(i)}${l}</button>`).join("");
 }
 
 function vHome(){
@@ -396,7 +403,7 @@ function vHome(){
   <div class="kidbar"><span class="small">우리 아이</span>${S.kids.map(x => `<button class="chip ${x.id===k.id?"on":""}" data-kid="${x.id}">${esc(x.name)}</button>`).join("")}<button class="chip" data-act="addKid" aria-label="아이 추가">+ 추가</button></div>
   <div class="duo" style="margin-top:14px"><button class="big2 or" data-tab="measure">${I("foot",30)}<div><b>발 사이즈 측정</b><div class="small">길이·발볼 측정</div></div><span class="go">${I("chev",18)}</span></button>
     <button class="big2 wh" data-tab="record">${I("bars",30)}<div><b>측정 기록 확인</b><div class="small">우리 아이 성장 추이</div></div><span class="go">${I("chev",18)}</span></button></div>
-  <div class="quad">${[["tab","shoes","shoe","신발 추천","사이즈 제안","sun","--sun"],["act","auth","shield","정품인증","매장 확인","mint","--grn"],["sub","story","ruler","측정기 이야기","브래녹 측정기","pink","--pink"],["sub","tips","book","발 건강","성장 정보","lav","--lav"]].map(([k2,v,i,b,s,c,col]) => `<button data-${k2}="${v}"><span class="qi" style="background:var(--c-${c});color:var(${col})">${I(i)}</span><b>${b}</b><span>${s}</span></button>`).join("")}</div>
+  <div class="quad">${[["tab","shoes","shoe","신발 추천","준비 중","sun","--sun"],["act","auth","shield","정품인증","매장 확인","mint","--grn"],["sub","story","ruler","측정기 이야기","브래녹 측정기","pink","--pink"],["sub","tips","book","발 건강","성장 정보","lav","--lav"]].map(([k2,v,i,b,s,c,col]) => `<button data-${k2}="${v}"${v==="shoes"?' style="opacity:.55"':""}><span class="qi" style="background:var(--c-${c});color:var(${col})">${I(i)}</span><b>${b}</b><span>${s}</span></button>`).join("")}</div>
   ${d ? `<button class="card latest" data-tab="record" style="width:100%">${thumb(d.L||d.R)}<div><div class="small">${esc(k.name)} · ${ageTxt(ageM(k.birth))} · ${fmt(d.date)} 측정</div>
     <div style="display:flex;gap:14px;align-items:baseline;margin:2px 0 4px"><span class="bignum num">${maxLen(d)}<small>mm</small></span><span class="muted num">한국 사이즈 · 발볼 ${maxWid(d)} (${wtxt(maxWid(d))})</span></div>${compare(maxLen(d), ageM(k.birth,d.date))}</div></button>` : ""}
   <button class="banner" data-sub="tips"><div><span class="brand">TOBOX</span><b>Kids Foot Care</b><span class="muted">아이의 건강한 발을 위한 토박스의 약속</span></div>${I("chev")}</button>
@@ -442,7 +449,7 @@ function vMeasure(){
     <div class="card" style="padding:14px 16px;margin-top:12px">${compare(r.len, ageM(k.birth))}<div class="small">추천 신발 사이즈 <b style="color:var(--acc)">${maxLen(d)}mm</b> (양발 중 큰 쪽 기준)</div></div>
     <div class="h2">성장 기록</div><div class="card" style="padding:12px 10px 6px"><div class="fig" style="height:180px"><svg id="chart"></svg></div></div>
     <div class="card" style="margin-top:12px"><button class="link" data-tab="record">${I("cal")}<span>측정 히스토리 전체보기</span>${I("chev",18)}</button><hr style="border:0;border-top:1px solid var(--line);margin:0 16px"><button class="link" data-act="album">${I("img")}<span>측정 사진 앨범</span>${I("chev",18)}</button></div>
-    <button class="banner" data-tab="shoes"><div><b>우리 아이 발에<br>딱 맞는 신발 추천!</b></div><div style="width:110px;height:64px">${shoeArt("#ffd9e4","#e2557d")}</div></button></div>`;
+    <button class="banner soon" data-tab="shoes"><div><span class="tag" style="margin-bottom:6px">준비 중</span><b>우리 아이 발에<br>딱 맞는 신발 추천!</b></div><div style="width:110px;height:64px">${shoeArt("#ffd9e4","#e2557d")}</div></button></div>`;
 }
 
 function vRecord(){
@@ -496,8 +503,7 @@ function vShoes(){
   const rs = d ? maxLen(d) : null, gr = d ? maxWid(d) : null, wide = gr === "E" || gr === "2E";
   return `<div class="pad"><div class="card" style="padding:16px;margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center"><div><div class="small">${esc(k.name)}에게 맞는 사이즈</div>
     <div class="bignum num" style="color:var(--acc)">${rs ?? "-"}<small>mm</small></div><div class="small">${d?`브래녹 측정 ${bLabel((rs-60)/10)} · 발볼 ${gr} (${wtxt(gr)})`:"먼저 발을 측정해 주세요"}</div></div>${d?`<span class="pill ${wide?"":"g"}">${wide?"넓은 발볼 추천":"보통 발볼"}</span>`:""}</div>
-  <div class="h2">추천 모델 <span class="small">예시 상품</span></div>
-  ${MODELS.map(([n,b,c],i) => `<div class="card shoe"><div class="art">${shoeArt(b,c)}</div><div><b>${esc(n)}</b><div class="small">${["벨크로라 혼자 신고 벗기 쉬워요","가벼운 쿠션 밑창, 활동량 많은 아이","부드러운 갑피, 발볼 3E 설계","끈 없는 슬립온, 등원용"][i]}</div>${rs?`<span class="pill" style="margin-top:6px">${rs}mm 추천</span>`:""}</div></div>`).join("")}
+  <div class="card soonc"><span class="soonb2">준비 중</span><b>신발 추천</b><div class="small">아이 발 사이즈와 발볼에 맞는 토박스 신발 추천을 준비하고 있어요.</div></div>
   <div class="h2" id="auth">정품인증</div>
   ${done ? `<div class="cert"><div class="stamp">TOBOX<br>정품</div><div class="small">정품인증 완료</div><h3>${esc(done.model)}</h3><dl><dt>사이즈</dt><dd class="num">${esc(done.size)}mm</dd><dt>매장</dt><dd>${esc(done.store)}</dd><dt>확인 매니저</dt><dd>${esc(done.manager)}</dd><dt>인증번호</dt><dd class="num">${esc(done.cert)}</dd></dl></div>`
     : `<div class="card empty">구매한 신발을 등록하고 매장 매니저 확인을 받으면<br>정품인증이 완료돼요</div>`}
@@ -644,6 +650,7 @@ addEventListener("popstate", () => {
 document.addEventListener("click", async e => {
   const b = e.target.closest("button,[data-act]"); if (!b) { if (e.target === $("#scrim")) close(); return; }
   const D = b.dataset;
+  if (D.tab === "shoes" && !D.force) return toast("신발 추천은 준비 중이에요. 곧 만나요!");
   if (D.tab) return go(D.tab);
   if (D.sub) { sub = D.sub; close(); render(); window.scrollTo(0,0); return; }
   if (D.kid) { S.cur = D.kid; save(); render(); return; }
@@ -657,7 +664,7 @@ document.addEventListener("click", async e => {
   const a = D.act;
   if (a === "close") close();
   else if (a === "back") appBack();
-  else if (a === "menu") sheet(`<h3>메뉴</h3><div class="card" style="margin-top:10px">${[["tab","measure","foot","발 사이즈 측정"],["tab","record","bars","성장 기록"],["tab","shoes","shoe","신발 추천 · 정품인증"],["sub","story","ruler","측정기 이야기"],["sub","tips","book","발 건강 정보"],["act","qr","qr","앱 설치 QR"]].map(([k,v,i,l]) => `<button class="link" data-${k}="${v}">${I(i)}<span>${l}</span>${I("chev",18)}</button>`).join("")}</div>`);
+  else if (a === "menu") sheet(`<h3>메뉴</h3><div class="card" style="margin-top:10px">${[["tab","measure","foot","발 사이즈 측정"],["tab","record","bars","성장 기록"],["act","auth","shield","정품인증"],["sub","story","ruler","측정기 이야기"],["sub","tips","book","발 건강 정보"],["act","qr","qr","앱 설치 QR"]].map(([k,v,i,l]) => `<button class="link" data-${k}="${v}">${I(i)}<span>${l}</span>${I("chev",18)}</button>`).join("")}</div>`);
   else if (a === "bell") { const k = kid(), d = k && byDate(k.id)[0]; const m = d ? Math.round((new Date() - parse(d.date))/864e5/30) : 99; toast(!k ? "아이를 먼저 등록해 주세요" : m >= 3 ? `${k.name}의 마지막 측정이 ${m}개월 전이에요. 다시 재볼까요?` : "새 알림이 없어요"); }
   else if (a === "auth") { go("shoes"); setTimeout(() => $("#auth")?.scrollIntoView({behavior:"smooth"}), 50); }
   else if (a === "newM") { M = {step:1, side:"L", photo:null, toe:null, arch:null, w:null, sess:uid()}; go("measure"); }
