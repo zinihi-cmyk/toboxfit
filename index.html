@@ -86,6 +86,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .tip b{display:block;font-size:14px;margin:6px 0 4px}
 .tip p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.55}
 .tip:nth-child(5n+2) .tag{background:var(--c-sky);color:var(--sky)}.tip:nth-child(5n+3) .tag{background:var(--c-mint);color:var(--grn)}.tip:nth-child(5n+4) .tag{background:var(--c-pink);color:var(--pink)}.tip:nth-child(5n) .tag{background:var(--c-lav);color:var(--lav)}
+.art{height:128px;display:grid;place-items:center;margin-bottom:12px}
+.art svg{height:112px;width:auto;animation:bob 3s ease-in-out infinite}
+.art.sm{height:76px;border-radius:12px;margin-bottom:8px}
+.art.sm svg{height:68px}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-1deg)}}
+@media (prefers-reduced-motion:reduce){.art svg{animation:none}}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--acc)}
 .tag.g{background:var(--grnbg);color:var(--grn)}
 .latest{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px;margin-top:12px}
@@ -272,6 +278,21 @@ const TIPS = [
  ["측정 주기","3~6개월마다 다시 재요","만 3세까지는 3~4개월, 그 뒤로는 6개월마다 재는 걸 권해요. 아이는 신발이 작아도 잘 말하지 않아요."],
  ["물려받은 신발","깔창 상태를 확인해요","신던 신발은 이전 주인 발 모양대로 깔창과 뒤축이 닳아 있어 걸음에 맞지 않을 수 있어요."]
 ];
+const AOL = 'stroke="#3a2a20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+const AFOOT = (x, y, s, c, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M2 34C0 18 8 8 17 8c10 0 15 10 13 26-1 12-5 20-14 20S3 46 2 34z" fill="${c}" ${AOL}/><g fill="${c}" ${AOL}><circle cx="9" cy="2" r="4.2"/><circle cx="17" cy="-1" r="3.4"/><circle cx="23.5" cy="1" r="3"/><circle cx="28.5" cy="4.5" r="2.6"/><circle cx="31.5" cy="9.5" r="2.2"/></g></g>`;
+const AFACE = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><circle cx="-4" cy="0" r="1.6" fill="#3a2a20"/><circle cx="4" cy="0" r="1.6" fill="#3a2a20"/><path d="M-3 4q3 3 6 0" fill="none" ${AOL} stroke-width="1.8"/><circle cx="-7.5" cy="3.5" r="2" fill="#ff8fb1" opacity=".7"/><circle cx="7.5" cy="3.5" r="2" fill="#ff8fb1" opacity=".7"/></g>`;
+const ASPARK = (x, y, s, c = "#ffd24d") => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-8C1-2 2-1 8 0 2 1 1 2 0 8-1 2-2 1-8 0-2-1-1-2 0-8z" fill="${c}"/>`;
+const ASHOE = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4 40V14c0-4 3-6 7-6h12c3 0 5 2 6 5l3 9c10 2 22 6 30 10 5 3 6 8 2 8H4z" fill="${c}" ${AOL}/><path d="M2 40h66c3 0 4 6 0 6H4c-3 0-4-6-2-6z" fill="#fff" ${AOL}/><path d="M24 18l6 4M27 25l6 3M31 31l5 2" ${AOL} fill="none"/></g>`;
+const ART = {
+  "신발 고르기": `<svg viewBox="0 0 120 90" aria-hidden="true">${ASPARK(14,16,.9)}${ASPARK(104,20,.7,"#ff8fb1")}${ASHOE(14,26,1.25,"#ff9a52")}${AFACE(76,60,.95)}<g ${AOL} fill="none" stroke="#2f8fe0"><path d="M92 40h16M104 35l5 5-5 5"/></g><text x="100" y="32" font-size="11" font-weight="800" fill="#2f8fe0" text-anchor="middle">+10</text></svg>`,
+  "측정 시간": `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M50 14a26 26 0 1 0 26 34A20 20 0 1 1 50 14z" fill="#ffd24d" ${AOL}/>${AFACE(44,46,.9)}${ASPARK(84,18,.8,"#fff")}${ASPARK(100,36,.55,"#fff")}${ASPARK(20,70,.5,"#fff")}${AFOOT(86,44,.75,"#ffc9a8",12)}<path d="M80 74q4-3 8 0M98 72q4-3 8 0" fill="none" ${AOL} stroke="#8a72ff"/></svg>`,
+  "양발 차이": `<svg viewBox="0 0 120 90" aria-hidden="true">${AFOOT(26,22,1.05,"#ffc9a8",-8)}${AFOOT(66,18,1.15,"#ffb68c",8)}${AFACE(43,56,.8)}${AFACE(86,56,.85)}<text x="38" y="88" font-size="10" font-weight="800" fill="#ff5f93" text-anchor="middle">L</text><text x="86" y="88" font-size="10" font-weight="800" fill="#ff5f93" text-anchor="middle">R</text><path d="M62 18c-3-4-9-1-6 3l6 5 6-5c3-4-3-7-6-3z" fill="#ff5f93"/></svg>`,
+  "측정 주기": `<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="18" y="16" width="56" height="58" rx="10" fill="#fff" ${AOL}/><path d="M18 30h56" ${AOL}/><rect x="18" y="16" width="56" height="14" rx="7" fill="#5fd3a5" ${AOL}/><path d="M32 10v12M60 10v12" ${AOL}/><g fill="#ffd9bd"><circle cx="32" cy="42" r="4"/><circle cx="46" cy="42" r="4"/><circle cx="60" cy="42" r="4"/><circle cx="32" cy="56" r="4"/></g><circle cx="46" cy="56" r="6" fill="#ff8a3d"/><path d="M43 56l2 2 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>${AFACE(46,66,.6)}<path d="M92 74V48" ${AOL} stroke="#2fae6e"/><path d="M92 58c-10 0-14-8-14-14 8 0 14 4 14 14zM92 52c0-10 6-14 14-14 0 8-4 14-14 14z" fill="#5fd3a5" ${AOL}/>${ASPARK(104,24,.7)}</svg>`,
+  "물려받은 신발": `<svg viewBox="0 0 120 90" aria-hidden="true">${ASHOE(8,28,1.05,"#7cc3ff")}<path d="M14 75l10-2M30 76l8-1" stroke="#c9b8a8" stroke-width="2.4" stroke-linecap="round"/><circle cx="88" cy="38" r="15" fill="#ffffffcc" ${AOL}/><path d="M99 49l12 12" ${AOL} stroke-width="5"/>${AFACE(62,61,.8)}<text x="88" y="46" font-size="10" font-weight="800" fill="#ff8a3d" text-anchor="middle">?</text>${ASPARK(110,18,.6)}</svg>`,
+  "평발 걱정": `<svg viewBox="0 0 120 90" aria-hidden="true">${AFOOT(18,24,1.1,"#ffc9a8")}${AFOOT(68,24,1.1,"#ffc9a8")}<path d="M22 72q8 0 14-1" fill="none" stroke="#c9b8a8" stroke-width="2.4" stroke-linecap="round"/><path d="M72 58q8 8 12 14" fill="none" stroke="#5fd3a5" stroke-width="3" stroke-linecap="round"/><path d="M54 52h8M58 48l4 4-4 4" fill="none" ${AOL} stroke="#2fae6e"/>${AFACE(36,50,.8)}${AFACE(86,50,.8)}${ASPARK(104,22,.8)}${ASPARK(10,20,.5,"#5fd3a5")}</svg>`
+};
+const ARTBG = {"신발 고르기":"--c-sun","측정 시간":"--c-lav","양발 차이":"--c-pink","측정 주기":"--c-mint","물려받은 신발":"--c-sky","평발 걱정":"--c-mint"};
+const EMO = {"신발 고르기":"👟","측정 시간":"🌙","양발 차이":"👣","측정 주기":"📅","물려받은 신발":"🔍","평발 걱정":"🌱"};
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
@@ -370,7 +391,7 @@ function vHome(){
     <div style="display:flex;gap:14px;align-items:baseline;margin:2px 0 4px"><span class="bignum num">${maxLen(d)}<small>mm</small></span><span class="muted num">한국 사이즈 · 발볼 ${maxWid(d)} (${wtxt(maxWid(d))})</span></div>${compare(maxLen(d), ageM(k.birth,d.date))}</div></button>` : ""}
   <button class="banner" data-sub="tips"><div><span class="brand">TOBOX</span><b>Kids Foot Care</b><span class="muted">아이의 건강한 발을 위한 토박스의 약속</span></div>${I("chev")}</button>
   <div class="h2">이번 주 발 건강 팁 <button data-sub="tips">전체보기</button></div>
-  <div class="tips">${TIPS.map(t => `<div class="tip"><span class="tag">${esc(t[0])}</span><b>${esc(t[1])}</b><p>${esc(t[2])}</p></div>`).join("")}</div></div>`;
+  <div class="tips">${TIPS.map(t => `<div class="tip"><div class="art sm" style="background:var(${ARTBG[t[0]]})">${ART[t[0]]}</div><span class="tag">${EMO[t[0]]} ${esc(t[0])}</span><b>${esc(t[1])}</b><p>${esc(t[2])}</p></div>`).join("")}</div></div>`;
 }
 
 function vMeasure(){
@@ -532,8 +553,8 @@ function vStory(){
 }
 function vTips(){
   return `<div class="pad"><button class="banner" style="margin-top:12px" data-tab="measure"><div><span class="brand">TOBOX</span><b>Kids Foot Care</b><span class="muted">아이의 건강한 발을 위한 토박스의 약속</span></div>${I("chev")}</button>
-  ${TIPS.map(t => `<div class="card" style="padding:16px;margin-top:10px"><span class="tag">${esc(t[0])}</span><b style="display:block;font-size:15px;margin:6px 0 4px">${esc(t[1])}</b><div class="muted" style="line-height:1.6">${esc(t[2])}</div></div>`).join("")}
-  <div class="card" style="padding:16px;margin-top:10px"><span class="tag g">평발 걱정</span><b style="display:block;font-size:15px;margin:6px 0 4px">아치는 자라면서 생겨요</b><div class="muted" style="line-height:1.6">어린아이의 발은 지방이 많아 평평해 보이는 게 보통이고, 아치는 자라면서 점차 생겨요. 통증이 있거나 걸음이 불편해 보이면 전문의와 상담하세요.</div></div></div>`;
+  ${TIPS.map(t => `<div class="card" style="padding:0 0 16px;margin-top:12px;overflow:hidden"><div class="art" style="background:var(${ARTBG[t[0]]})">${ART[t[0]]}</div><div style="padding:0 16px"><span class="tag">${EMO[t[0]]} ${esc(t[0])}</span><b style="display:block;font-size:15px;margin:6px 0 4px">${esc(t[1])}</b><div class="muted" style="line-height:1.6">${esc(t[2])}</div></div></div>`).join("")}
+  <div class="card" style="padding:0 0 16px;margin-top:12px;overflow:hidden"><div class="art" style="background:var(${ARTBG["평발 걱정"]})">${ART["평발 걱정"]}</div><div style="padding:0 16px"><span class="tag g">${EMO["평발 걱정"]} 평발 걱정</span><b style="display:block;font-size:15px;margin:6px 0 4px">아치는 자라면서 생겨요</b><div class="muted" style="line-height:1.6">어린아이의 발은 지방이 많아 평평해 보이는 게 보통이고, 아치는 자라면서 점차 생겨요. 통증이 있거나 걸음이 불편해 보이면 전문의와 상담하세요.</div></div></div></div>`;
 }
 
 function render(){
